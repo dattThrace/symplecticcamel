@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Matthew I. Grace’s portfolio in symplectic geometry, research software, and computer music. Explore exact capacity calculations, rotary attention, and a MIDI instrument for generative music.">
+  <meta property="og:title" content="Matthew I. Grace · Symplectic Camel">
+  <meta property="og:description" content="Research, software, and instruments in symplectic geometry, machine learning, and computer music.">
+  <meta property="og:type" content="website">
+  <title>Matthew I. Grace · Symplectic Camel</title>
+  <link rel="icon" href="assets/camel-mark.png" type="image/png">
+  <link rel="preload" href="assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="camel.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#top"><img src="assets/camel-mark.png" width="40" height="40" alt="">Symplectic Camel</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#papers">Papers</a>
+      <a href="https://github.com/dattThrace">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="introduction">
+        <p class="role">Mathematician &amp; programmer</p>
+        <h1 id="name">Matthew <span>I. Grace</span></h1>
+        <p class="intro-copy">I work in symplectic geometry. I build tools to compute geometric invariants, study how attention learns, and play generative music models with a MIDI controller.</p>
+        <div class="links hero-links">
+          <a class="button" href="#projects">Explore projects</a>
+          <a class="text-link" href="#papers">Research papers</a>
+        </div>
+      </div>
+      <figure class="twist" aria-labelledby="twist-title" aria-describedby="twist-caption">
+        <div class="twist-heading">
+          <h2 id="twist-title">A Hamiltonian twist</h2>
+          <span class="invariant">Area = π</span>
+        </div>
+        <div class="twist-plot">
+          <img id="twist-still" src="assets/unit-disk-twist.png" width="840" height="464" alt="A unit disk centered at (1, 0) wraps around the origin into a curved spiral. The dashed circle shows its initial shape.">
+          <canvas id="twist-canvas" role="img" aria-label="A twisted disk on position and momentum axes. The dashed reference circle and the deformed disk both have area π." hidden></canvas>
+        </div>
+        <figcaption id="twist-caption">Points farther from the origin turn through a larger angle. The disk keeps its area.</figcaption>
+        <div class="twist-controls" id="twist-controls" hidden>
+          <label for="twist-strength">Twist <span aria-hidden="true">τ</span></label>
+          <input id="twist-strength" type="range" min="0" max="2" step="0.05" value="1.25" aria-describedby="map-description">
+          <output for="twist-strength" id="twist-value">1.25</output>
+        </div>
+        <span class="sr-only" id="map-description">In polar coordinates the angle increases by τ times the squared radius. A twist of zero gives the original unit disk.</span>
+      </figure>
+    </section>
+
+    <section id="projects" class="work section wrap" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Selected projects</h2>
+      <article class="capacity" aria-labelledby="capacity-title">
+        <div class="capacity-text">
+          <p class="discipline">Computational geometry</p>
+          <h3 id="capacity-title">An exact symplectic capacity solver</h3>
+          <p>How large is a convex polytope in the sense of symplectic geometry? This Rust implementation of Pazit Haim-Kislev’s formula computes its Ekeland–Hofer–Zehnder capacity. For rational facet input, the exact solver returns a fraction and a certificate that a separate Python program can verify.</p>
+          <p>The benchmark includes perturbations small enough for two distinct inputs to round to the same binary64 value. The rational solver distinguishes them.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/dattThrace/EHZ_capacity_port">View solver</a>
+            <a class="text-link" href="https://github.com/dattThrace/EHZ_capacity_port/blob/main/docs/EXACT.md">Verify an example</a>
+          </div>
+        </div>
+        <div class="benchmark">
+          <table>
+            <caption>Exact benchmark results</caption>
+            <thead><tr><th scope="col">Input polytope</th><th scope="col"><abbr title="Ekeland–Hofer–Zehnder capacity">EHZ capacity</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Square <small>[−1, 1]²</small></th><td>4</td></tr>
+              <tr><th scope="row">4D simplex</th><td>25/4</td></tr>
+              <tr><th scope="row">Same simplex after a symplectic shear</th><td>25/4</td></tr>
+              <tr><th scope="row">Same simplex cut by <span class="equation">q₁ + q₂ ≤ 3/2</span></th><td>91/16</td></tr>
+            </tbody>
+          </table>
+          <a class="text-link" href="https://github.com/dattThrace/EHZ_capacity_port/blob/main/validation/rational-results.json">Inspect the recorded results</a>
+        </div>
+      </article>
+
+      <div class="project-pair">
+        <article class="project" aria-labelledby="attention-title">
+          <p class="discipline">Machine learning</p>
+          <h3 id="attention-title">Rotary attention under training</h3>
+          <p>How much does the choice of starting frequencies matter? This browser experiment fits a synthetic attention target with Adam. It compares the usual geometric frequency schedule with successive powers of the golden ratio, tracking frequency drift and proximity to short integer relations.</p>
+          <figure class="heatmaps">
+            <div class="heatmap-pair">
+              <div><img src="assets/attention-geometric.png" width="192" height="192" alt="Geometric initialization. The synthetic attention matrix shows repeated bands."><span>Geometric</span></div>
+              <div><img src="assets/attention-golden.png" width="192" height="192" alt="Golden-ratio initialization. The synthetic attention matrix shows a different pattern of local peaks."><span>Powers of φ</span></div>
+            </div>
+            <figcaption>Initial attention across 24 positions in 8 dimensions. Lighter cells carry more weight.</figcaption>
+          </figure>
+          <div class="links">
+            <a class="text-link" href="https://github.com/dattThrace/Arnold-diffusion-RoPE-probe-">View experiment</a>
+            <a class="text-link" href="https://github.com/dattThrace/Arnold-diffusion-RoPE-probe-/blob/main/lib/engine.ts">Read the engine</a>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="music-title">
+          <p class="discipline">Computer music</p>
+          <h3 id="music-title">REPULSOR</h3>
+          <p>A performance interface for Lyria that puts musical prompts under the fingers. Sixteen MIDI-mappable knobs control their weights. A performer can change how the weights mix, watch them evolve, and record the resulting audio.</p>
+          <figure class="mixer">
+            <div class="mix-heading"><span>Prompt mix</span><span>Softmax</span></div>
+            <dl class="mix-values" aria-label="Illustrative prompt shares">
+              <div><dt>Bass</dt><dd><span class="track"><i data-bar style="width:6.5%"></i></span><span data-share>6.5%</span></dd></div>
+              <div><dt>Percussion</dt><dd><span class="track"><i data-bar style="width:21.6%"></i></span><span data-share>21.6%</span></dd></div>
+              <div><dt>Texture</dt><dd><span class="track"><i data-bar style="width:71.8%"></i></span><span data-share>71.8%</span></dd></div>
+            </dl>
+            <div class="mix-controls" id="mix-controls" hidden>
+              <label for="temperature">Temperature</label>
+              <input id="temperature" type="range" min="0.10" max="1.00" step="0.05" value="0.25" aria-describedby="mix-caption">
+              <output for="temperature" id="temperature-value">0.25</output>
+            </div>
+            <figcaption id="mix-caption">Three example knob weights, 0.2, 0.5 and 0.8, passed through the instrument’s mixing rule.</figcaption>
+          </figure>
+          <div class="links">
+            <a class="text-link" href="https://github.com/dattThrace/REPULSOR">View instrument</a>
+            <a class="text-link" href="https://github.com/dattThrace/REPULSOR/blob/main/index.tsx">Read the mixer</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="papers" class="papers section" aria-labelledby="papers-title">
+      <div class="wrap paper-layout">
+        <div class="paper-intro">
+          <h2 class="section-title" id="papers-title">Research papers</h2>
+          <p>I earned my Ph.D. in mathematics at UC Santa Cruz in 2020 with Viktor Ginzburg. My dissertation asks how far the mean index extends when a symplectic map gives way to a linear relation.</p>
+          <details class="name-note">
+            <summary>Why “Symplectic Camel”?</summary>
+            <p>Picture a ball crossing a wall through a round hole. In phase space of dimension four or higher, Hamiltonian motion can deform the ball, but the hole must still have at least the ball’s original radius. This is the symplectic camel theorem.</p>
+            <a class="text-link" href="https://bpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/0/521/files/2022/05/symplectic_geometry_notes_5_19.pdf">See Theorem 3.3 in the lecture notes</a>
+          </details>
+        </div>
+        <div class="paper-list">
+          <article>
+            <p class="discipline">Doctoral dissertation · UC Santa Cruz · 2020</p>
+            <h3><a href="https://escholarship.org/uc/item/0qz6v0h6">On an Extension of the Mean Index to the Lagrangian Grassmannian</a></h3>
+            <p>I extend the mean index to paths of linear canonical relations outside an exceptional set of codimension two. The construction extends the square of the circle map that defines the index on the symplectic group.</p>
+            <a class="text-link" href="https://escholarship.org/content/qt0qz6v0h6/qt0qz6v0h6.pdf">Read the dissertation <span class="filetype">PDF</span></a>
+          </article>
+          <article>
+            <p class="discipline">Preprint · With Yusuf Gören · 2018</p>
+            <h3><a href="https://arxiv.org/abs/1811.02776">On an Extension of the Mean Index to a Large Subset of Linear Canonical Relations</a></h3>
+            <a class="text-link" href="https://arxiv.org/abs/1811.02776">Read on arXiv</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <span>Matthew I. Grace</span>
+    <div><a href="https://github.com/dattThrace">GitHub profile</a><a href="https://github.com/dattThrace/symplecticcamel">Site source</a></div>
+  </footer>
+</body>
+</html>
